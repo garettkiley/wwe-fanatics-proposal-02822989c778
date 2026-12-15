@@ -340,3 +340,23 @@ html.gated body{min-height:100vh;display:flex;align-items:center;justify-content
 .opt .oh{padding-right:120px}
 @media (max-width:860px){.opt .optfig{height:96px;right:-4px}.opt .oh{padding-right:100px}}
 .opt .oh small,.opt .oh h3{position:relative;z-index:1}
+
+/* Superstar figures */
+/* Superstar cutouts: next, opportunity, team */
+#next .pb{min-height:470px}
+.contact{position:relative;overflow:visible}
+.contact>*:not(.nxfig){position:relative;z-index:1}
+.contact .nxfig{position:absolute;z-index:0;right:-70px;bottom:-232px;height:262px;width:auto;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 78%,transparent 100%);filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+#opportunity .pb{position:relative;overflow:hidden}
+#opportunity .pb>*:not(.opfig){position:relative;z-index:1}
+#opportunity .opfig{position:absolute;z-index:0;right:-26px;top:14px;height:176px;width:auto;pointer-events:none;opacity:.62;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 38%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 60%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 38%);mask-composite:intersect}
+.op .box.gt{position:relative;overflow:hidden}
+.op .box.gt>*:not(.tmfig){position:relative;z-index:1}
+.op .box.gt .tmfig{position:absolute;z-index:0;right:-30px;bottom:-16px;height:140px;width:auto;opacity:.5;pointer-events:none;-webkit-mask-image:linear-gradient(330deg,#000 45%,transparent 95%);mask-image:linear-gradient(330deg,#000 45%,transparent 95%)}
+@media (max-width:860px){
+ #next .pb{min-height:0}
+ #next .contact{padding-bottom:150px}
+ .contact .nxfig{right:-2px;bottom:-2px;height:146px}
+ #opportunity .opfig{display:none}
+ .op .box.gt .tmfig{display:none}
+}
