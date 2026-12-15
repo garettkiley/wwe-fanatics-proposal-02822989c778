@@ -375,5 +375,6 @@ html.gated body{min-height:100vh;display:flex;align-items:center;justify-content
 /* mobile pass */
 @media (max-width:860px){
  .op .box.gt{overflow:hidden}
- .op .box.gt .tmfig{display:block;right:-26px;bottom:-14px;height:96px;opacity:.38}
+ .op .box.gt .tmfig{display:block;right:-34px;bottom:-16px;height:64px;opacity:.42}
+ #opportunity .grid.g3 .stat:nth-child(2){background:url(assets/cards/char-logan.webp) right -6px bottom -4px/auto 86px no-repeat,linear-gradient(160deg,#1f1f25,#121215)}
 }
