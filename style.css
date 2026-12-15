@@ -366,3 +366,14 @@ html.gated body{min-height:100vh;display:flex;align-items:center;justify-content
 
 /* cover: lift fan to fill gap under logo and show card bottoms */
 @media (max-width:860px){.cover .fan{bottom:56px}}
+
+/* cover mobile: bigger fan */
+@media (max-width:860px){.cover .fan{transform:scale(.73);bottom:27px}
+.cover .fan .c:nth-child(2){--t:translate(-50%,0) translateX(-106px) translateY(8px) rotate(-8deg)!important}
+.cover .fan .c:nth-child(4){--t:translate(-50%,0) translateX(106px) translateY(8px) rotate(8deg)!important}}
+
+/* mobile pass */
+@media (max-width:860px){
+ .op .box.gt{overflow:hidden}
+ .op .box.gt .tmfig{display:block;right:-26px;bottom:-14px;height:96px;opacity:.38}
+}
