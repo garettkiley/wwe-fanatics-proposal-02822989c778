@@ -39,18 +39,17 @@ function unlock(v){viewer=v;ls(KEY,JSON.stringify(v));var err=gate.querySelector
   var s=document.createElement('script');s.src='app.js';s.onload=function(){setupSections();onScrollReset();};document.body.appendChild(s);
   openedAt=new Date().toISOString();lastTick=performance.now();
   cryptoReady.then(function(){send('open',true);});
-  post('https://ntfy.sh/'+NOTIFY,'WWE proposal opened: '+(v.name||'(no name)')+(v.company?' · '+v.company:'')+' <'+v.email+'>'+(returning?' (returning)':''));
+  post('https://ntfy.sh/'+NOTIFY,'WWE proposal opened: '+(v.name||'(no name)')+(v.email.indexOf('@')>0?' · '+v.email.split('@')[1]:'')+' <'+v.email+'>'+(returning?' (returning)':''));
   if(!started){started=true;setInterval(tick,1000);setInterval(refreshSnapshot,5000);setInterval(function(){if(document.visibilityState==='visible')send('heartbeat');},HEARTBEAT_MS);
    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')onHide();else lastTick=performance.now();});window.addEventListener('pagehide',onHide);}
  }).catch(function(){if(err)err.textContent='This browser cannot open the proposal. Please try a current version of Chrome, Safari, Edge or Firefox.';});}
 function onScrollReset(){window.scrollTo(0,0);}
 function init(){var form=document.getElementById('gate-form'),err=gate.querySelector('.g-err');
- form.addEventListener('submit',function(ev){ev.preventDefault();var em=form.email.value.trim().toLowerCase(),nm=form.nm.value.trim().slice(0,80),co=form.co.value.trim().slice(0,80);
+ form.addEventListener('submit',function(ev){ev.preventDefault();var em=form.email.value.trim().toLowerCase(),nm=form.nm.value.trim().slice(0,80);
   if(!nm){err.textContent='Please enter your name.';form.nm.focus();return;}
-  if(!co){err.textContent='Please enter your company.';form.co.focus();return;}
   if(!valid(em)){err.textContent='Please enter a valid email address.';form.email.focus();return;}
   if(!form.consent.checked){err.textContent='Please tick the box to agree before entering.';return;}
-  err.textContent='';unlock({email:em,name:nm,company:co});});
+  err.textContent='';unlock({email:em,name:nm,company:''});});
  if(viewer&&viewer.email&&valid(viewer.email)){unlock(viewer);}else{gate.hidden=false;setTimeout(function(){form.nm.focus();},50);}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
