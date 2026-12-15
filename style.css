@@ -319,3 +319,7 @@ html.gated body{min-height:100vh;display:flex;align-items:center;justify-content
 .g-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .g-foot{margin:16px 0 0;font:600 11px/1 BC,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8d8a84}
 @media (max-width:480px){.g-card{padding:30px 20px 22px}.g-title{font-size:38px}.g-logo{height:54px}}
+
+.prail img.tall{height:62px;max-width:none}
+@media (max-width:860px){.prail img.tall{height:46px;max-width:none}}
+@media (min-width:861px){.prail{column-gap:26px}}
