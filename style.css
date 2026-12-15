@@ -346,7 +346,7 @@ html.gated body{min-height:100vh;display:flex;align-items:center;justify-content
 #next .pb{min-height:470px}
 .contact{position:relative;overflow:visible}
 .contact>*:not(.nxfig){position:relative;z-index:1}
-.contact .nxfig{position:absolute;z-index:0;right:-70px;bottom:-232px;height:262px;width:auto;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 78%,transparent 100%);filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.contact .nxfig{position:absolute;z-index:0;right:0px;bottom:-232px;height:262px;width:auto;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 78%,transparent 100%);filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
 #opportunity .pb{position:relative;overflow:hidden}
 #opportunity .pb>*:not(.opfig){position:relative;z-index:1}
 #opportunity .opfig{position:absolute;z-index:0;right:-26px;top:14px;height:176px;width:auto;pointer-events:none;opacity:.62;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 38%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 60%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 38%);mask-composite:intersect}
