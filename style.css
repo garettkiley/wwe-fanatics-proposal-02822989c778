@@ -363,3 +363,7 @@ html.gated body{min-height:100vh;display:flex;align-items:center;justify-content
 .prail img.cm{height:90px;opacity:1}
 .prail img.jg{height:50px;opacity:1}
 @media (max-width:860px){.prail img.cm{height:70px}.prail img.jg{height:36px}}
+
+/* cover: lift fan to fill gap under logo and show card bottoms */
+@media (min-width:861px){.cover .fan .c:first-child,.cover .fan .c:last-child{--t:translate(-50%,0) translateX(-250px) translateY(-4px) rotate(-16deg)!important}.cover .fan .c:last-child{--t:translate(-50%,0) translateX(250px) translateY(-4px) rotate(16deg)!important}}
+@media (max-width:860px){.cover .fan{bottom:44px}}
