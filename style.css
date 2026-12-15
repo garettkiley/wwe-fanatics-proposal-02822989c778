@@ -360,3 +360,6 @@ html.gated body{min-height:100vh;display:flex;align-items:center;justify-content
  #opportunity .opfig{display:none}
  .op .box.gt .tmfig{display:none}
 }
+.prail img.cm{height:90px;opacity:1}
+.prail img.jg{height:50px;opacity:1}
+@media (max-width:860px){.prail img.cm{height:70px}.prail img.jg{height:36px}}
