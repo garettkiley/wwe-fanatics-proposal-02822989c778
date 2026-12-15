@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" class="gated"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private proposal · Godpack Games</title>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="description" content="Private proposal from Godpack Games.">
+<link rel="icon" href="assets/brand/godpack-white.webp">
+<link rel="preload" href="assets/fonts/Bebas.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" hidden>
+ <div class="g-card">
+  <img class="g-logo" src="assets/brand/godpack-white.webp" alt="Godpack Games">
+  <p class="g-eyebrow">Private proposal</p>
+  <h1 class="g-title" id="gate-title">WWE Trading Card Game</h1>
+  <div class="g-band">Partnership proposal</div>
+  <p class="g-sub">Enter your details to read the proposal.</p>
+  <form id="gate-form" novalidate>
+   <label class="g-field"><span>Name</span><input type="text" name="nm" autocomplete="name" maxlength="80" required></label>
+   <label class="g-field"><span>Company</span><input type="text" name="co" autocomplete="organization" maxlength="80" required></label>
+   <label class="g-field"><span>Email address</span><input type="email" name="email" inputmode="email" autocomplete="email" maxlength="254" required></label>
+   <label class="g-consent"><input type="checkbox" name="consent" required><span>I agree that my name, company, email address and reading activity on this proposal may be recorded, so Godpack Games can follow up.</span></label>
+   <p class="g-err" role="alert" aria-live="polite"></p>
+   <button class="g-btn" type="submit">Agree and enter</button>
+  </form>
+  <p class="g-foot">Godpack Games · Confidential</p>
+ </div>
+</div>
+<div id="app" hidden></div>
+<noscript><p style="color:#ddd;font:16px sans-serif;text-align:center;padding:40px">This proposal needs JavaScript enabled.</p></noscript>
+<script src="payload.js"></script>
+<script src="gate.js"></script>
+</body></html>
