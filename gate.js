@@ -1,6 +1,6 @@
 (function(){
-var TOPIC='wwe-c171e0e5a2d9e562e8d4706d8fe91326',NOTIFY='wwe-open-71ef16f77f1572b46db00fac',PK='MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtX7870+SKqlvlIOGNsOy6FggVmNcJK/i43K1mXQWDiow+jH7az1hV75Ef6QLBbpd+SjnTOZDwgloIXTBjDIM6zpLo14wmosfP5WU6TcuL4LDKwrzaTPqw/Qd+3jyhQhSqvVeWIAyqHuqbyubOVn7EPqWmJ4lfZN+w2JjzyvaC2DnWdhDHv7vRSRMdIwejjLzAq5pXSSZREYRNqNKIFTjYErl+kjm9BN7v3RCOc/0tWYzpm4HAEsXqMnHLk0xL1ceIaSpk8JzKbhJIiHCyQM2xt/2oLGqSoZ9A8HhNHbpDCVVt/z74awmY+tEt6eNYTSsi3mcAMCDEG+euHjyHA42DwIDAQAB',CK='G4UJDIvbv8+MC8LiQbgnnaqGghXVLGmQMDr2R03vHKM=';
-var ENDPOINT='https://ntfy.sh/'+TOPIC,HEARTBEAT_MS=60000,KEY='wwe_viewer';
+var PK='MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtX7870+SKqlvlIOGNsOy6FggVmNcJK/i43K1mXQWDiow+jH7az1hV75Ef6QLBbpd+SjnTOZDwgloIXTBjDIM6zpLo14wmosfP5WU6TcuL4LDKwrzaTPqw/Qd+3jyhQhSqvVeWIAyqHuqbyubOVn7EPqWmJ4lfZN+w2JjzyvaC2DnWdhDHv7vRSRMdIwejjLzAq5pXSSZREYRNqNKIFTjYErl+kjm9BN7v3RCOc/0tWYzpm4HAEsXqMnHLk0xL1ceIaSpk8JzKbhJIiHCyQM2xt/2oLGqSoZ9A8HhNHbpDCVVt/z74awmY+tEt6eNYTSsi3mcAMCDEG+euHjyHA42DwIDAQAB',CK='G4UJDIvbv8+MC8LiQbgnnaqGghXVLGmQMDr2R03vHKM=';
+var ENDPOINT='https://docs.google.com/forms/d/e/1FAIpQLSerH9TJMAbpmtCKnDBHps0cnnRdG-SYGaHZzHLEgR3hteR7jw/formResponse',FIELD='entry.931489162',HEARTBEAT_MS=60000,KEY='wwe_viewer';
 var root=document.documentElement,gate=document.getElementById('gate'),app=document.getElementById('app');
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
 function uuid(){try{return crypto.randomUUID();}catch(e){return 'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);}}
@@ -15,7 +15,7 @@ var cryptoReady=(function(){try{if(!(window.crypto&&crypto.subtle))return Promis
    return crypto.subtle.exportKey('raw',k).then(function(raw){return crypto.subtle.encrypt({name:'RSA-OAEP'},pub,raw);}).then(function(wk){enc={k:k,wk:b64(wk)};});});}).catch(function(){});}catch(e){return Promise.resolve();}})();
 function seal(o){if(!enc)return Promise.reject(new Error('no crypto'));var iv=crypto.getRandomValues(new Uint8Array(12));
  return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},enc.k,new TextEncoder().encode(JSON.stringify(o))).then(function(ct){return 'v1.'+enc.wk+'.'+b64(iv)+'.'+b64(ct);});}
-function post(url,body){if(!body)return;try{if(navigator.sendBeacon&&navigator.sendBeacon(url,body))return;}catch(e){}try{fetch(url,{method:'POST',body:body,keepalive:true,mode:'no-cors'});}catch(e){}}
+function post(url,body){if(!body)return;var fb=FIELD+'='+encodeURIComponent(body);try{if(navigator.sendBeacon&&navigator.sendBeacon(url,new Blob([fb],{type:'application/x-www-form-urlencoded'})))return;}catch(e){}try{fetch(url,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:fb});}catch(e){}}
 function labelFor(pg,i){var h=pg.querySelector('.ph h2'),f=pg.querySelector('.pf span:last-child');
  if(pg.classList.contains('cover'))return 'Page 1: Cover';var m=f&&f.textContent.match(/^(\d+)\s*\/\s*(\d+)/);var n=m?m[1]:String(i+1);
  return 'Page '+n+': '+(h?h.textContent.trim():'Section '+(i+1));}
@@ -39,7 +39,6 @@ function unlock(v){viewer=v;ls(KEY,JSON.stringify(v));var err=gate.querySelector
   var s=document.createElement('script');s.src='app.js';s.onload=function(){setupSections();onScrollReset();};document.body.appendChild(s);
   openedAt=new Date().toISOString();lastTick=performance.now();
   cryptoReady.then(function(){send('open',true);});
-  post('https://ntfy.sh/'+NOTIFY,'WWE proposal opened: '+(v.name||'(no name)')+(v.email.indexOf('@')>0?' · '+v.email.split('@')[1]:'')+' <'+v.email+'>'+(returning?' (returning)':''));
   if(!started){started=true;setInterval(tick,1000);setInterval(refreshSnapshot,5000);setInterval(function(){if(document.visibilityState==='visible')send('heartbeat');},HEARTBEAT_MS);
    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')onHide();else lastTick=performance.now();});window.addEventListener('pagehide',onHide);}
  }).catch(function(){if(err)err.textContent='This browser cannot open the proposal. Please try a current version of Chrome, Safari, Edge or Firefox.';});}
